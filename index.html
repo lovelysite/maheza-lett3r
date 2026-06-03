@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For My Dear Maheza</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Quicksand:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111;
+      font-family: "Quicksand", sans-serif;
+      color: #3d3026;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      width: 100vw;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)),
+        repeating-linear-gradient(
+          to bottom,
+          #f8efd8 0px,
+          #f8efd8 31px,
+          #dfd1b4 32px
+        );
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 70px 95px;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.45), transparent 17%),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,.32), transparent 16%),
+        radial-gradient(circle at 40% 85%, rgba(255,255,255,.28), transparent 18%);
+      border-left: 2px dashed rgba(130, 87, 55, .25);
+      border-right: 2px dashed rgba(130, 87, 55, .25);
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .main-title {
+      font-family: "Cormorant Garamond", serif;
+      color: #17365d;
+      text-align: center;
+      font-size: clamp(48px, 5.5vw, 84px);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b5848;
+      font-size: 19px;
+      margin-bottom: 34px;
+    }
+
+    /* HALAMAN 1 AMPLOP */
+    .envelope-wrap {
+      cursor: pointer;
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .envelope {
+      width: 430px;
+      height: 275px;
+      background: #d6bf86;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 44px rgba(60, 40, 20, .34);
+      transition: transform .7s ease;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(145deg, transparent 49%, rgba(103,72,38,.22) 50%, transparent 51%),
+        linear-gradient(215deg, transparent 49%, rgba(103,72,38,.22) 50%, transparent 51%),
+        linear-gradient(35deg, transparent 49%, rgba(255,255,255,.25) 50%, transparent 51%),
+        linear-gradient(325deg, transparent 49%, rgba(255,255,255,.22) 50%, transparent 51%);
+      z-index: 1;
+    }
+
+    .flap {
+      width: 100%;
+      height: 145px;
+      background: #e2cf9b;
+      position: absolute;
+      top: 0;
+      left: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .8s ease;
+      z-index: 3;
+    }
+
+    .seal {
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 30% 25%, #ff7272, #941d1d 70%);
+      border-radius: 50%;
+      position: absolute;
+      top: 102px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffdede;
+      font-size: 28px;
+      box-shadow: 0 6px 12px rgba(0,0,0,.28);
+      transition: opacity .4s ease;
+    }
+
+    .envelope-label {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      width: 100%;
+      z-index: 4;
+      font-family: "Great Vibes", cursive;
+      font-size: 27px;
+      color: #6e4a35;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .seal {
+      opacity: 0;
+    }
+
+    .open .envelope {
+      transform: scale(1.05);
+    }
+
+    .tap {
+      margin-top: 20px;
+      color: #5f5141;
+      font-size: 22px;
+    }
+
+    .tap-small {
+      margin-top: 6px;
+      color: #6a5a4b;
+      opacity: .75;
+      font-size: 16px;
+    }
+
+    /* HALAMAN 2 LETTER */
+    .big-paper {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 55px 72px;
+      background:
+        linear-gradient(rgba(255,255,255,.78), rgba(255,255,255,.78)),
+        repeating-linear-gradient(
+          to bottom,
+          #fff9ed 0px,
+          #fff9ed 32px,
+          #dccfb2 33px
+        );
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(90,65,35,.24);
+      border: 1px solid rgba(134, 94, 54, .18);
+      font-size: 18px;
+      line-height: 2.08;
+    }
+
+    .big-paper h2 {
+      font-family: "Great Vibes", cursive;
+      color: #b36b76;
+      font-size: 44px;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .big-paper p {
+      margin-bottom: 21px;
+    }
+
+    .signature {
+      text-align: right;
+      font-family: "Great Vibes", cursive;
+      font-size: 36px;
+      color: #5b4435;
+      margin-top: 34px;
+    }
+
+    .scroll-note {
+      text-align: center;
+      margin-top: 28px;
+      color: #6b5848;
+      font-size: 17px;
+    }
+
+    /* HALAMAN 3 FOTO */
+    .photo-board {
+      max-width: 1280px;
+      margin: 45px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 42px;
+    }
+
+    .polaroid {
+      background: #fffdf7;
+      padding: 16px 16px 48px;
+      border-radius: 4px;
+      position: relative;
+      box-shadow: 0 18px 30px rgba(75,55,25,.25);
+      transition: .25s ease;
+    }
+
+    .polaroid:nth-child(1) {
+      transform: rotate(-5deg);
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(3deg);
+    }
+
+    .polaroid:nth-child(3) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(4) {
+      transform: rotate(4deg);
+    }
+
+    .polaroid:nth-child(5) {
+      transform: rotate(-3deg);
+    }
+
+    .polaroid:nth-child(6) {
+      transform: rotate(5deg);
+    }
+
+    .polaroid:hover {
+      transform: scale(1.04) rotate(0deg);
+      z-index: 5;
+    }
+
+    .polaroid::before {
+      content: "";
+      width: 110px;
+      height: 29px;
+      background: rgba(173, 201, 194, .72);
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      border-radius: 3px;
+    }
+
+    .polaroid:nth-child(even)::before {
+      background: rgba(235, 180, 196, .72);
+      transform: translateX(-50%) rotate(4deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 295px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid p {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 14px;
+      text-align: center;
+      font-size: 17px;
+      color: #5c4c3b;
+    }
+
+    .decor {
+      position: absolute;
+      font-size: 48px;
+      opacity: .85;
+      pointer-events: none;
+    }
+
+    .camera {
+      top: 55px;
+      left: 9%;
+      transform: rotate(-12deg);
+    }
+
+    .flower {
+      top: 55px;
+      right: 9%;
+      transform: rotate(12deg);
+    }
+
+    .stars {
+      bottom: 70px;
+      right: 11%;
+      transform: rotate(12deg);
+    }
+
+    /* HALAMAN 4 YOUTUBE */
+    .youtube-card {
+      max-width: 980px;
+      margin: 40px auto 0;
+      background: #191919;
+      border-radius: 34px;
+      padding: 20px;
+      box-shadow: 0 24px 46px rgba(0,0,0,.34);
+    }
+
+    .youtube-link {
+      display: block;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .youtube-link img {
+      width: 100%;
+      height: 530px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.82);
+    }
+
+    .yt-caption {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      z-index: 3;
+      color: white;
+      background: rgba(0,0,0,.38);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+
+    .play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92px;
+      height: 66px;
+      background: red;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 38px;
+      box-shadow: 0 9px 20px rgba(0,0,0,.35);
+    }
+
+    .doodle {
+      text-align: center;
+      font-size: 46px;
+      margin-top: 26px;
+    }
+
+    .love-ending {
+      margin-top: 28px;
+      text-align: center;
+      font-family: "Great Vibes", cursive;
+      font-size: 72px;
+      color: #b36b76;
+      font-weight: 400;
+    }
+
+    .love-small {
+      text-align: center;
+      margin-top: 4px;
+      font-size: 20px;
+      color: #6b5848;
+    }
+
+    .music-btn {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: #f7c9d7;
+      color: #7a3a51;
+      font-size: 25px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,.25);
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 45px 24px;
+      }
+
+      .main-title {
+        font-size: 42px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .big-paper {
+        padding: 32px 24px;
+        font-size: 15px;
+      }
+
+      .photo-board {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+
+      .polaroid img {
+        height: 250px;
+      }
+
+      .youtube-card {
+        max-width: 100%;
+      }
+
+      .youtube-link img {
+        height: 250px;
+      }
+
+      .envelope {
+        width: 310px;
+        height: 205px;
+      }
+
+      .flap {
+        height: 110px;
+      }
+
+      .seal {
+        top: 78px;
+      }
+
+      .envelope-label {
+        font-size: 21px;
+      }
+
+      .love-ending {
+        font-size: 54px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LAGU: nama file harus Lagu.mp3 -->
+  <audio id="bgMusic" loop>
+    <source src="Lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" onclick="toggleMusic()">♫</button>
+
+  <main class="stage">
+
+    <!-- HALAMAN 1 -->
+    <section id="home" class="page center">
+      <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="seal">♡</div>
+          <div class="envelope-label">𑣲⋆ for my dear Maheza.</div>
+        </div>
+
+        <p class="tap">tap to find out !</p>
+        <p class="tap-small">tap here</p>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2 -->
+    <section id="letter" class="page">
+      <h1 class="main-title">Pieces of my hearts, declared in words</h1>
+      <p class="subtitle">For all the moments I struggle to say aloud &lt;3</p>
+
+      <div class="big-paper">
+        <h2>Dear my love, kak Eja.</h2>
+
+        <p>
+          Gerrimm's heree :] hehe what a suprise gak kak? Kaget doong. Hehe.
+          I love you kakak. I might be shy to say it face to face with you but istg
+          I'll scream out loud to the world bout how much I love you.
+        </p>
+
+        <p>
+          Akuu grateful sekali ada kakak di dunia ini. Mamah makasih dah berjuangin
+          kak Eza 9 bulan soalnya pas lahir kakak tumbuh jadi manusia paling gacor
+          sejagat raya. Cihuyy jangan kepedean y abis ini 😵.
+        </p>
+
+        <p>
+          Happy terus ya kak! 🤍 Semoga kakak dapat hal hal baik terus di dunia ini.
+          (Aku) HAHAHA bercanda. Apasih bahasa inggrisnya "baik bangetngetngetnget"?
+          Soalnya yes you're the kindest person I've ever met deh HAHAHA. How can
+          human being be as sweet as you kak? Lucu bgt sih. Ayayu.
+        </p>
+
+        <p>
+          Actually, you've touched some parts of my heart wkwk... Kobisa aku juga gatau.
+          Oh, because you're heartwarming and suuuper gentle with me even tho i feel like
+          I've pushed you away many times yet you still here with warmest heart ever.
+          And the way you treated me this whole time... .. ★ Gosh. Kok bisa ada manusia
+          se oke kamu di dunia yg jelek ini. Semoga dunia gak macem macem deh sama kakak.
+          Biar aku yang pasang badan. 😏
+        </p>
+
+        <p>
+          Yes.... You could say that I'm really touched rn.. I feel loved, so much.
+          Truly by you. Apalagi (tmi) qku bikin ini sambil denger Nadin. Huff,
+          emosional bt deh.
+        </p>
+
+        <p>
+          Yah, to know (almost ( all of my experience in life aja proving that I'm sooo
+          comfortable being with you. Thanks a lot ya, kak? For everything.
+        </p>
+
+        <p>
+          Also, take a look at the bouquetnya kak. The flowers, symbolizes your name.
+          It's Mangolia, Azalea, Heather, Elder, Zephyr, Agapanthus. MAHEZA. 🌟
+          aand actually, i didn't pick the flower randomly. Aku lihat meaningnya satu satu
+          di google biar cocok, melambangkan kamu. &lt;3 sorry if it looks rather messy :|
+        </p>
+
+        <p>
+          Intinya, thanks for everything ya kak. I adore youu much! Sayang sayang banget
+          banyak banyak sama kakak. Alafiyu. ♡
+        </p>
+
+        <p class="signature">
+          Your Gery, 00.25 at the moment.
+        </p>
+      </div>
+
+      <p class="scroll-note">scroll ke bawah pelan pelan yaa ↓</p>
+    </section>
+
+    <!-- HALAMAN 3 -->
+    <section id="memories" class="page">
+      <div class="decor camera">📷</div>
+      <div class="decor flower">🌺</div>
+      <div class="decor stars">⭐</div>
+
+      <h1 class="main-title">Moments I’ll Always Remember</h1>
+      <p class="subtitle">buried them deep in my heart</p>
+
+      <div class="photo-board">
+        <div class="polaroid">
+          <img src="Foto1.jpg" alt="foto 1">
+          <p>Kakak, sok ganteng.</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="Foto2.jpg" alt="foto 2">
+          <p>Us teasing each other ˙𐃷˙</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="Foto3.jpg" alt="foto 3">
+          <p>𐔌՞ ܸ.ˬ.ܸ՞𐦯 ♡</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="Foto4.png" alt="foto 4">
+          <p>Us in each other embrace &lt;𝟑 .ᐟ</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="Foto5.jpg" alt="foto 5">
+          <p>I love you more than anything</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="Foto6.jpg" alt="foto 6">
+          <p>Cium teruusss. (mau)</p>
+        </div>
+      </div>
+
+      <p class="scroll-note">scroll lagi buat video terakhir ↓</p>
+    </section>
+
+    <!-- HALAMAN 4 -->
+    <section id="video" class="page center">
+      <h1 class="main-title">Intip dulu video lucu</h1>
+      <p class="subtitle">you'll always be remembered kakak. ‹𝟹</p>
+
+      <div class="youtube-card">
+        <a class="youtube-link" href="https://youtu.be/Ts62dPucfVo?si=f2d9vTzQhUjeNJcK" target="_blank">
+          <span class="yt-caption">Hei orang pacaran lewat dulu ya</span>
+          <img src="Foto6.jpg" alt="YouTube thumbnail">
+          <div class="play">▶</div>
+        </a>
+      </div>
+
+      <div class="doodle">📎 🌷 ⭐</div>
+
+      <h2 class="love-ending">I love you, kak Eja. ♡</h2>
+      <p class="love-small">you'll always have a soft place in my heart.</p>
+    </section>
+
+  </main>
+
+  <script>
+    function openEnvelope() {
+      const envelopeWrap = document.getElementById("envelopeWrap");
+      const music = document.getElementById("bgMusic");
+
+      envelopeWrap.classList.add("open");
+
+      music.play().catch(() => {
+        console.log("Audio belum bisa autoplay. Klik tombol musik ♫.");
+      });
+
+      setTimeout(() => {
+        document.getElementById("letter").scrollIntoView({
+          behavior: "smooth"
+        });
+      }, 950);
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById("bgMusic");
+      const btn = document.querySelector(".music-btn");
+
+      if (music.paused) {
+        music.play();
+        btn.textContent = "♫";
+      } else {
+        music.pause();
+        btn.textContent = "♡";
+      }
+    }
+  </script>
+
+</body>
+</html>
